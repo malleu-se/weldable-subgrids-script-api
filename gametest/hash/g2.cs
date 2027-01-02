@@ -1,0 +1,10 @@
+var list = real();
+Console.WriteLine("G2 BP grids " + cnt(list));
+mp.SetProjectedGrid(null); for (int i = 0; i < 60; i++) yield return null;
+p.SetNewBlueprint(list); for (int i = 0; i < 360; i++) yield return null;
+Console.WriteLine("G2 WS.Hash " + wh() + " PbM_Hash " + ph()); Console.WriteLine("G2 expect " + hx(list));
+Console.WriteLine("G2 " + ws()); Console.WriteLine("G2 " + v1());
+((Sandbox.ModAPI.IMyFunctionalBlock)p).Enabled = false; for (int i = 0; i < 240; i++) yield return null;
+Console.WriteLine("G2 OFF projecting " + mp.IsProjecting + " WS.Hash " + wh() + " PbM_Hash " + ph());
+((Sandbox.ModAPI.IMyFunctionalBlock)p).Enabled = true; for (int i = 0; i < 240; i++) yield return null;
+Console.WriteLine("G2 ON  projecting " + mp.IsProjecting + " WS.Hash " + wh() + " PbM_Hash " + ph());

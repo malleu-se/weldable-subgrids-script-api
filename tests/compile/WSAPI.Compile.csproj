@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\Game.props" />
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>6</LangVersion>
+    <OutputType>Library</OutputType>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(ModSource)\**\*.cs" />
+    <Reference Include="$(SEBin)\Sandbox.Common.dll;$(SEBin)\Sandbox.Game.dll;$(SEBin)\SpaceEngineers.Game.dll;$(SEBin)\SpaceEngineers.ObjectBuilders.dll;$(SEBin)\VRage.dll;$(SEBin)\VRage.Game.dll;$(SEBin)\VRage.Library.dll;$(SEBin)\VRage.Math.dll" Private="false" />
+  </ItemGroup>
+</Project>

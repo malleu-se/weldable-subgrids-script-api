@@ -1,0 +1,6 @@
+var pb = Sandbox.Game.Entities.MyEntities.GetEntityById(78601808433636956L) as Sandbox.Game.Entities.Cube.MyTerminalBlock;
+var p = Sandbox.Game.Entities.MyEntities.GetEntityById(106042921242971339L) as Sandbox.Game.Entities.Blocks.MyProjectorBase;
+Console.WriteLine("PB closed=" + (pb == null || pb.Closed) + " proj closed=" + (p == null || p.Closed));
+if (pb != null) { Console.WriteLine("CD [" + pb.CustomData + "]"); Console.WriteLine("INFO [" + pb.DetailedInfo + "]"); }
+if (p != null) { var tb = (Sandbox.ModAPI.Ingame.IMyTerminalBlock)p; Console.WriteLine("WS t=" + tb.GetValue<int>("WS.TotalBlocks") + " r=" + tb.GetValue<int>("WS.RemainingBlocks") + " b=" + tb.GetValue<int>("WS.BuildableBlocksCount") + " a=" + tb.GetValue<int>("WS.RemainingArmorBlocks") + " fin=" + tb.GetValue<bool>("WS.IsFinished") + " | game t=" + ((Sandbox.ModAPI.IMyProjector)p).TotalBlocks + " r=" + ((Sandbox.ModAPI.IMyProjector)p).RemainingBlocks + " | V1 r=" + tb.GetValue<int>("WeldableSubgrids.RemainingBlocks") + " b=" + tb.GetValue<int>("WeldableSubgrids.BuildableBlocks"));
+  Console.WriteLine("rig blocks=" + p.CubeGrid.BlocksCount + " cell9=" + (p.CubeGrid.GetCubeBlock(new VRageMath.Vector3I(9,0,0)) != null) + " cell1=" + (p.CubeGrid.GetCubeBlock(new VRageMath.Vector3I(1,0,0)) != null)); }

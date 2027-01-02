@@ -1,0 +1,23 @@
+var p = Sandbox.Game.Entities.MyEntities.GetEntityById(106042921242971339L) as Sandbox.Game.Entities.Blocks.MyProjectorBase;
+var pb = Sandbox.Game.Entities.MyEntities.GetEntityById(78601808433636956L) as Sandbox.Game.Entities.Cube.MyTerminalBlock;
+var tb = (Sandbox.ModAPI.Ingame.IMyTerminalBlock)p; var rig = p.CubeGrid;
+var head = Sandbox.Game.Entities.MyEntities.GetEntityById(142843529290806689L) as Sandbox.Game.Entities.MyCubeGrid;
+System.Func<string> v1 = () => "V1 t=" + tb.GetValue<int>("WeldableSubgrids.TotalBlocks") + " r=" + tb.GetValue<int>("WeldableSubgrids.RemainingBlocks") + " b=" + tb.GetValue<int>("WeldableSubgrids.BuildableBlocks") + " complete=" + tb.GetValue<bool>("WeldableSubgrids.IsComplete");
+System.Func<string> ws = () => pb.CustomData.Split('\n')[1];
+Console.WriteLine("A0 " + v1());
+rig.RazeBlock(new VRageMath.Vector3I(9, 0, 0), 0UL); rig.RazeBlock(new VRageMath.Vector3I(10, 0, 0), 0UL);
+for (int i = 0; i < 300; i++) yield return null;
+Console.WriteLine("A1 rig minus armor(9) and reactor(10): expect r=2 b=1 a=1 typed=1"); Console.WriteLine("   " + ws()); Console.WriteLine("   " + v1());
+var cells = new System.Collections.Generic.List<VRageMath.Vector3I>(); foreach (var b in head.GetBlocks()) cells.Add(b.Position);
+VRageMath.Vector3I top = cells[0], second = cells[0]; var hbpos = VRageMath.Vector3I.Zero;
+foreach (var b in head.GetBlocks()) { if (b.BlockDefinition.Id.SubtypeName == "LargeBlockSmallGenerator") top = b.Position; if (b.FatBlock is Sandbox.Game.Entities.Blocks.MyAttachableTopBlockBase) hbpos = b.Position; }
+VRageMath.Vector3I far = hbpos; foreach (var c in cells) if (c != top && (c - hbpos).RectangularLength() > (far - hbpos).RectangularLength()) far = c;
+head.RazeBlock(top, 0UL); head.RazeBlock(far, 0UL);
+for (int i = 0; i < 300; i++) yield return null;
+Console.WriteLine("A2 arm minus reactor and outer armor: expect r=4 b=2 a=2 typed=2"); Console.WriteLine("   " + ws()); Console.WriteLine("   " + v1());
+foreach (var c in cells) if (c != hbpos) head.RazeBlock(c, 0UL);
+for (int i = 0; i < 300; i++) yield return null;
+Console.WriteLine("A3 arm down to its head: expect r=6 a=4 typed=2, b=2"); Console.WriteLine("   " + ws()); Console.WriteLine("   " + v1());
+head.RazeBlock(hbpos, 0UL);
+for (int i = 0; i < 360; i++) yield return null;
+Console.WriteLine("A4 head gone too (" + (head.Closed || head.MarkedForClose ? "grid closed" : "grid alive") + "): expect r=7"); Console.WriteLine("   " + ws()); Console.WriteLine("   " + v1());

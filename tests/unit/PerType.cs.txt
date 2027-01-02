@@ -1,0 +1,21 @@
+IMyProjector projector;
+// The key type cannot be named in a script (the game forbids MyDefinitionBase), so the game's own member supplies it.
+T Read<T>(string name, T without)
+{
+    var property = projector.GetProperty("WS." + name)?.As<T>();
+    return property != null ? property.GetValue(projector) : without;
+}
+public void Main()
+{
+    projector = GridTerminalSystem.GetBlockWithName("Projector") as IMyProjector;
+    var types = projector.RemainingBlocksPerType;
+    types = Read("RemainingBlocksPerType", types);
+    var sum = 0;
+    foreach (var item in types)
+    {
+        Echo(item.Key.ToString() + "=" + item.Value);
+        sum += item.Value;
+    }
+    foreach (var number in types.Values) sum -= number;
+    Echo("sum " + sum + ", types " + types.Count + ", left " + projector.GetValue<int>("WS.RemainingBlocks") + ", armor " + projector.GetValue<int>("WS.RemainingArmorBlocks"));
+}

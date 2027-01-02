@@ -1,0 +1,4 @@
+var grp = Sandbox.Game.Entities.MyCubeGridGroups.Static.Mechanical.GetGroup(rig); int real = 0;
+foreach (var n in grp.Nodes) { real += n.NodeData.BlocksCount; string s = "GROUP " + n.NodeData.EntityId + " '" + n.NodeData.DisplayName + "' blocks " + n.NodeData.BlocksCount + ":"; foreach (var b in n.NodeData.GetBlocks()) s += " " + b.BlockDefinition.Id.SubtypeName + rig.WorldToGridInteger(n.NodeData.GridIntegerToWorld(b.Position)); Console.WriteLine(s); }
+Console.WriteLine("REAL " + real);
+foreach (var n in grp.Nodes) foreach (var f in n.NodeData.GetFatBlocks()) { var st = f as Sandbox.Game.Entities.Blocks.MyMechanicalConnectionBlockBase; if (st != null) Console.WriteLine("JOINT " + st.BlockDefinition.Id.SubtypeName + " top=" + (st.TopBlock == null ? "none" : st.TopBlock.BlockDefinition.Id.SubtypeName + " on grid of " + st.TopGrid.BlocksCount)); }

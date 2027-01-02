@@ -1,0 +1,1 @@
+using System.Reflection; public class X { public object A(){ return typeof(X).GetMethods(); } }

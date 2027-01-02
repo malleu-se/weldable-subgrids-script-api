@@ -1,0 +1,2 @@
+foreach (var e in Sandbox.Game.Entities.MyEntities.GetEntities()) { var g = e as Sandbox.Game.Entities.MyCubeGrid; if (g != null) Console.WriteLine("GRID " + g.EntityId + " '" + g.DisplayName + "' preview=" + g.IsPreview + " blocks=" + g.BlocksCount + " pos " + g.PositionComp.GetPosition()); }
+Console.WriteLine("AUTOSAVE min " + MySession.Static.Settings.AutoSaveInMinutes + " elapsed " + MySession.Static.ElapsedPlayTime);

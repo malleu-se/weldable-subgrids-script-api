@@ -1,0 +1,10 @@
+<Project>
+  <!-- SEBin: the game's Bin64 folder. Set it as an environment variable or pass -p:SEBin=... -->
+  <PropertyGroup>
+    <ModSource Condition="'$(ModSource)' == ''">$(MSBuildThisFileDirectory)..\mod\WSAPI_mod\Data\Scripts\WSAPI</ModSource>
+    <SampleScript Condition="'$(SampleScript)' == ''">$(MSBuildThisFileDirectory)..\samples\2_proposed_api.cs</SampleScript>
+  </PropertyGroup>
+  <Target Name="NeedGame" BeforeTargets="ResolveAssemblyReferences" Condition="'$(SEBin)' == ''">
+    <Error Text="Set SEBin to Space Engineers' Bin64 folder." />
+  </Target>
+</Project>

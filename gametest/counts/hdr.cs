@@ -1,0 +1,12 @@
+Sandbox.Game.Entities.MyCubeGrid rig = null;
+foreach (var e0 in Sandbox.Game.Entities.MyEntities.GetEntities()) { var g0 = e0 as Sandbox.Game.Entities.MyCubeGrid; if (g0 != null && !g0.IsPreview && g0.DisplayName == "WS Rig") rig = g0; }
+if (rig == null) { Console.WriteLine("NORIG"); yield break; }
+Sandbox.Game.Entities.Blocks.MyProjectorBase p = null; Sandbox.Game.Entities.Cube.MyTerminalBlock pb = null;
+foreach (var f0 in rig.GetFatBlocks()) { if (f0 is Sandbox.Game.Entities.Blocks.MyProjectorBase) p = (Sandbox.Game.Entities.Blocks.MyProjectorBase)f0; if (f0 is Sandbox.Game.Entities.Blocks.MyProgrammableBlock) pb = (Sandbox.Game.Entities.Cube.MyTerminalBlock)f0; }
+var tb = (Sandbox.ModAPI.Ingame.IMyTerminalBlock)p; var mp = (Sandbox.ModAPI.IMyProjector)p; var me = MySession.Static.LocalPlayerId;
+System.Func<string> v1 = () => "V1 t=" + tb.GetValue<int>("WeldableSubgrids.TotalBlocks") + " r=" + tb.GetValue<int>("WeldableSubgrids.RemainingBlocks") + " b=" + tb.GetValue<int>("WeldableSubgrids.BuildableBlocks") + " sub=" + tb.GetValue<int>("WeldableSubgrids.Subgrids") + "/" + tb.GetValue<int>("WeldableSubgrids.RemainingSubgrids") + " complete=" + tb.GetValue<bool>("WeldableSubgrids.IsComplete");
+System.Func<string> ws = () => { var d = tb.GetValue<System.Collections.Generic.Dictionary<VRage.Game.MyDefinitionBase,int>>("WS.RemainingBlocksPerType"); int typed = 0; string names = ""; foreach (var kv in d) { typed += kv.Value; names += kv.Key.Id.SubtypeName + "x" + kv.Value + ","; } return "WS t=" + tb.GetValue<int>("WS.TotalBlocks") + " r=" + tb.GetValue<int>("WS.RemainingBlocks") + " b=" + tb.GetValue<int>("WS.BuildableBlocksCount") + " a=" + tb.GetValue<int>("WS.RemainingArmorBlocks") + " typed=" + typed + "[" + names + "] fin=" + tb.GetValue<bool>("WS.IsFinished") + " | game t=" + mp.TotalBlocks + " r=" + mp.RemainingBlocks + " b=" + mp.BuildableBlocksCount; };
+System.Func<string, string, VRageMath.Vector3I, VRage.Game.MyObjectBuilder_CubeBlock> mk = (type, sub, at) => {
+  var ob = (VRage.Game.MyObjectBuilder_CubeBlock)VRage.ObjectBuilders.MyObjectBuilderSerializer.CreateNewObject(new VRage.Game.MyDefinitionId(VRage.ObjectBuilders.MyObjectBuilderType.Parse(type), sub));
+  ob.Min = at; ob.BlockOrientation = new VRage.Game.SerializableBlockOrientation(VRageMath.Base6Directions.Direction.Forward, VRageMath.Base6Directions.Direction.Up);
+  ob.Owner = me; ob.BuiltBy = me; ob.BuildPercent = 1f; ob.IntegrityPercent = 1f; ob.EntityId = 0; return ob; };

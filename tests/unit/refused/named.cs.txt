@@ -1,0 +1,16 @@
+IMyProjector projector;
+public void Main()
+{
+    projector = GridTerminalSystem.GetBlockWithName("Projector") as IMyProjector;
+    var vanilla = projector.RemainingBlocksPerType;
+    var types = projector.GetValue<Dictionary<MyDefinitionBase, int>>("WS.RemainingBlocksPerType");
+    vanilla = types;                                   // the same type as the game's own list
+    var sum = 0;
+    foreach (var item in types)
+    {
+        Echo(item.Key.Id.SubtypeName + "=" + item.Value);
+        sum += item.Value;
+    }
+    foreach (KeyValuePair<MyDefinitionBase, int> item in types) sum -= item.Value;
+    Echo("sum " + sum + ", types " + types.Count + ", left " + projector.GetValue<int>("WS.RemainingBlocks") + ", armor " + projector.GetValue<int>("WS.RemainingArmorBlocks"));
+}

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\Game.props" />
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <OutputType>Exe</OutputType>
+    <NoWarn>CS0649;CS0618;CS0437;CS0436;CS0067</NoWarn>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <ConsumerFile>$(MSBuildThisFileDirectory)obj\Consumer.g.cs</ConsumerFile>
+    <PerTypeFile>$(MSBuildThisFileDirectory)obj\PerType.g.cs</PerTypeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(ModSource)\**\*.cs" LinkBase="Mod" />
+    <Reference Include="$(SEBin)\Sandbox.Common.dll;$(SEBin)\Sandbox.Game.dll;$(SEBin)\SpaceEngineers.Game.dll;$(SEBin)\SpaceEngineers.ObjectBuilders.dll;$(SEBin)\VRage.dll;$(SEBin)\VRage.Render.dll;$(SEBin)\VRage.Game.dll;$(SEBin)\VRage.Library.dll;$(SEBin)\VRage.Math.dll" Private="false" />
+  </ItemGroup>
+  <!-- The proposal's sample script, wrapped in a class as the game does it. -->
+  <Target Name="WrapConsumer" BeforeTargets="CoreCompile">
+    <WriteLinesToFile File="$(ConsumerFile)" Overwrite="true" Lines="$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)Consumer.head.txt'))$([System.IO.File]::ReadAllText('$(SampleScript)').Replace('public Program()','public Consumer()').Replace(';','%3B'))}" />
+    <WriteLinesToFile File="$(PerTypeFile)" Overwrite="true" Lines="$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)Consumer.head.txt').Replace('Consumer','PerType').Replace('using System;','using System%3B using System.Collections.Generic%3B using VRage.Game%3B').Replace(';','%3B'))$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)PerType.cs.txt').Replace(';','%3B'))}" />
+    <ItemGroup><Compile Include="$(ConsumerFile)" /><Compile Include="$(PerTypeFile)" /></ItemGroup>
+  </Target>
+</Project>

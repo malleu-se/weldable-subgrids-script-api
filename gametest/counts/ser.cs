@@ -1,0 +1,3 @@
+var grp = Sandbox.Game.Entities.MyCubeGridGroups.Static.Mechanical.GetGroup(rig); int k = 0;
+foreach (var n in grp.Nodes) { var ob = n.NodeData.GetObjectBuilder(false); var path = @"GAMETEST_DIR\out\g" + (k++) + ".xml";
+  using (var ms = new System.IO.MemoryStream()) { bool ok = VRage.ObjectBuilders.Private.MyObjectBuilderSerializerKeen.SerializeXML(ms, ob, VRage.ObjectBuilders.Private.MyObjectBuilderSerializerKeen.XmlCompression.Uncompressed, null); System.IO.File.WriteAllBytes(path, ms.ToArray()); Console.WriteLine("SERIALIZED " + n.NodeData.DisplayName + " blocks " + n.NodeData.BlocksCount + " ok=" + ok + " bytes " + ms.Length); } }
